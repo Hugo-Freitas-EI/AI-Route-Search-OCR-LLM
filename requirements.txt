@@ -1,0 +1,11 @@
+# Dependências do Projeto - IA 2026
+# Instalar com: pip install -r requirements.txt
+
+# OCR especializado em matrículas (YOLO + OCR)
+fast-alpr>=0.2.0
+
+# HTTP para Ollama (LLM local)
+requests>=2.31.0
+
+# Já incluído no Python stdlib (não precisa instalar):
+# heapq, os, sys, json, re, collections
