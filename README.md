@@ -37,7 +37,7 @@ pip install -r requirements.txt
 python main.py
 ```
 
-fast-alpr downloads its models (about 50 MB) on the first run and caches them locally.
+fast-alpr downloads its models (about 50 MB) on the first run and caches them locally. If the OCR step reports a missing runtime, install it with `pip install onnxruntime`.
 
 To use the LLM, install [Ollama](https://ollama.com), then:
 
@@ -50,13 +50,19 @@ The app talks to `http://localhost:11434/api/generate` with a 30-second timeout.
 ## Project structure
 
 ```
-main.py            # graph, search algorithms, OCR login, LLM integration and CLI
-requirements.txt   # fast-alpr, requests
+main.py          # entry point: menus and main loop, no business logic
+grafo.py         # city graph, straight-line heuristic and city list
+algoritmos.py    # Uniform Cost, Depth-Limited, Greedy and A* search
+ocr.py           # licence-plate reading with fast-alpr (login flow)
+llm.py           # Ollama client and static fallback data
+requirements.txt # fast-alpr, requests
 ```
+
+Dependencies between modules go one way: `algoritmos.py` imports `grafo.py`, `main.py` imports the other four, and `ocr.py` and `llm.py` are independent of each other and of the graph. Each search algorithm is a standalone function that takes `(origem, destino)` and returns `(caminho, custo)`, so it can be tested without the rest of the app. The OCR library was swapped from EasyOCR to fast-alpr by changing only `ocr.py`.
 
 ## Notes and limitations
 
 - The OCR step originally used EasyOCR. It was replaced by fast-alpr because a generic OCR confused plates of different vehicles in the same image and mixed up similar characters such as Z/2 and O/0.
 - The heuristic is the distance to Faro only, so Greedy and A* are only guaranteed to behave as described when Faro is the destination. For other destinations a per-destination heuristic would be needed.
 - The login only reads and formats a plate. There is no user database behind it.
-- Everything lives in one file. Splitting it into modules (graph, algorithms, OCR, LLM) is a natural next step.
+- There are no automated tests yet. The module split makes the search algorithms easy to unit test.
