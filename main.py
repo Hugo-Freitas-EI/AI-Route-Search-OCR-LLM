@@ -10,7 +10,7 @@ import requests
 import json
 from collections import deque
 
-# ────────────────────────────────────────
+# ─────────────────────────────────────────
 # 1. GRAFO DE CIDADES
 # ─────────────────────────────────────────
 
@@ -46,9 +46,9 @@ HEURISTICA_FARO = {
 
 CIDADES = sorted(GRAFO.keys())
 
-# ───────────────────────────────────────
+# ─────────────────────────────────────────
 # 2. ALGORITMOS DE PROCURA
-# ────────────────────────────────
+# ─────────────────────────────────────────
 
 def custo_uniforme(origem, destino):
     """Uniform Cost Search - expande o nó com menor custo acumulado."""
@@ -188,9 +188,9 @@ def astar(origem, destino):
     print("  ✗ Caminho não encontrado.")
     return None, None
 
-# ────────────────────────────────────────
+# ─────────────────────────────────────────
 # 3. OCR - LEITURA DE MATRÍCULA
-# ────────────────────────────────
+# ─────────────────────────────────────────
 
 def ler_matricula_ocr(caminho_imagem: str) -> str:
     """Lê uma matrícula de uma imagem usando fast-alpr.
@@ -279,9 +279,9 @@ def login_ocr():
 
     return matricula
 
-# ────────────────────────────────────────
+# ─────────────────────────────────────────
 # 4. LLM LOCAL - ATRAÇÕES TURÍSTICAS
-# ───────────────────────────────────────
+# ─────────────────────────────────────────
 
 def obter_atracoes_llm(cidade: str) -> str:
     """Consulta LLM local (Ollama) para as 3 principais atrações de uma cidade."""
@@ -337,9 +337,9 @@ def mostrar_atracoes_caminho(caminho: list):
         for linha in atracoes.split("\n"):
             print(f"     {linha}")
 
-# ────────────────────────────────────────
+# ─────────────────────────────────────────
 # 5. INTERFACE DO PROGRAMA
-# ────────────────────────────────────────
+# ─────────────────────────────────────────
 
 def mostrar_resultado(caminho, custo, algoritmo, matricula):
     """Exibe o resultado final de forma formatada."""
